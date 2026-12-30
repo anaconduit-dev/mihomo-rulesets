@@ -1,0 +1,44 @@
+name: Build Mihomo Rulesets
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "rules/**"
+      - "scripts/**"
+      - ".github/workflows/build.yml"
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: stable
+
+      - name: Install Mihomo CLI
+        run: |
+          go install github.com/metacubex/mihomo@latest
+          echo "$HOME/go/bin" >> "$GITHUB_PATH"
+
+      - name: Verify Mihomo
+        run: mihomo -v
+
+      - name: Build YAML and MRS
+        run: python scripts/build.py
+
+      - name: Commit generated files
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "chore: update generated rule sets [skip ci]"
+          file_pattern: "release/**"
