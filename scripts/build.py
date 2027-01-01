@@ -35,6 +35,7 @@ def main():
         # Replace release only after all providers have converted successfully.
         staged = tmp / "release"
         staged.mkdir()
+        shutil.copy2(ROOT / "index.html", staged / "index.html")
         shutil.copytree(yaml_dir, staged / "yaml")
         shutil.copytree(mrs_dir, staged / "mrs")
         backup = ROOT / "release.previous"
