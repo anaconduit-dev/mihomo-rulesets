@@ -15,7 +15,7 @@ def main():
     if not shutil.which("mihomo"):
         raise SystemExit("mihomo binary not found in PATH; install Mihomo to generate MRS files")
 
-    with tempfile.TemporaryDirectory(prefix="mihomo-rulesets-") as tmp_name:
+    with tempfile.TemporaryDirectory(prefix=".mihomo-rulesets-", dir=ROOT) as tmp_name:
         tmp = Path(tmp_name)
         yaml_dir, mrs_dir = tmp / "yaml", tmp / "mrs"
         yaml_dir.mkdir()

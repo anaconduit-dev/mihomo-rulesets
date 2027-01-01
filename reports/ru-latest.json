@@ -1,0 +1,17 @@
+{
+  "country": "ru",
+  "source": "IPdeny",
+  "updated_utc": "2027-01-01T10:54:33.577368+00:00",
+  "families": {
+    "ipv4": {
+      "url": "https://www.ipdeny.com/ipblocks/data/aggregated/ru-aggregated.zone",
+      "count": 8708,
+      "sha256": "c7d7885478c3a44562b0044c41f1ba72ad99697ff7f7a36d2da1ab91c2a93d63"
+    },
+    "ipv6": {
+      "url": "https://www.ipdeny.com/ipv6/ipaddresses/aggregated/ru-aggregated.zone",
+      "count": 2158,
+      "sha256": "d262108a7ed28b59952f6446036751a48269005a76c4aef9d5ac8bf3e2fb6805"
+    }
+  }
+}
