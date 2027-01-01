@@ -26,10 +26,13 @@ jobs:
           cache: false
       - name: Install Python dependencies
         run: pip install -r requirements.txt
-      - name: Install Mihomo
-        run: go install github.com/metacubex/mihomo@latest
-      - name: Add Go bin to PATH
-        run: echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+      - name: Download Mihomo source
+        run: git clone --depth 1 --branch v1.19.36 https://github.com/MetaCubeX/mihomo.git "$RUNNER_TEMP/mihomo-src"
+      - name: Build Mihomo
+        run: |
+          cd "$RUNNER_TEMP/mihomo-src"
+          go build -o "$RUNNER_TEMP/mihomo" .
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
       - name: Validate
         run: python scripts/validate.py
       - name: Build
