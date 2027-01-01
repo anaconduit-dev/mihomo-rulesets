@@ -1,0 +1,76 @@
+# External sources for Mihomo rulesets.
+# OISD domain lists are downloaded and converted to YAML.
+# External MRS files are downloaded and copied without conversion.
+
+sources:
+  # OISD domain lists
+  - name: oisd-small
+    behavior: domain
+    format: domainlist
+    url: https://small.oisd.nl/domainswild2
+    output: rules/privacy/oisd-small.yaml
+
+  - name: oisd-big
+    behavior: domain
+    format: domainlist
+    url: https://big.oisd.nl/domainswild2
+    output: rules/privacy/oisd-big.yaml
+
+  - name: oisd-nsfw-small
+    behavior: domain
+    format: domainlist
+    url: https://nsfw-small.oisd.nl/domainswild2
+    output: rules/privacy/oisd-nsfw-small.yaml
+
+  - name: oisd-nsfw-big
+    behavior: domain
+    format: domainlist
+    url: https://nsfw.oisd.nl/domainswild2
+    output: rules/privacy/oisd-nsfw-big.yaml
+
+  # Separate Russia-related lists published by Legiz
+  - name: itdoginfo-inside-russia
+    behavior: domain
+    format: mrs
+    url: https://github.com/legiz-ru/mihomo-rule-sets/raw/main/ru-bundle/itdoginfo-inside-russia.mrs
+    output: external/itdoginfo-inside-russia.mrs
+
+  - name: no-russia-hosts
+    behavior: domain
+    format: mrs
+    url: https://github.com/legiz-ru/mihomo-rule-sets/raw/main/ru-bundle/no-russia-hosts.mrs
+    output: external/no-russia-hosts.mrs
+
+  - name: antifilter-community
+    behavior: domain
+    format: mrs
+    url: https://github.com/legiz-ru/mihomo-rule-sets/raw/main/ru-bundle/antifilter-community.mrs
+    output: external/antifilter-community.mrs
+
+  # Discord voice IP ranges
+  - name: discord-voice-ip
+    behavior: ipcidr
+    ip_version: 4
+    format: mrs
+    url: https://github.com/legiz-ru/mihomo-rule-sets/raw/main/other/discord-voice-ip-list.mrs
+    output: external/discord-voice-ip.mrs
+
+
+  # Specialized service domain sets from MetaCubeX
+  - name: youtube-upstream
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/youtube.mrs
+    output: external/youtube-upstream.mrs
+
+  - name: telegram-upstream
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/telegram.mrs
+    output: external/telegram-upstream.mrs
+
+  - name: openai-upstream
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/openai.mrs
+    output: external/openai-upstream.mrs

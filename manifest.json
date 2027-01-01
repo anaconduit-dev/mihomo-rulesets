@@ -10,12 +10,14 @@
     {
       "name": "country-ru-ipv4",
       "behavior": "ipcidr",
+      "ip_version": 4,
       "source": "rules/countries/ru/ipv4.yaml",
       "build_mrs": true
     },
     {
       "name": "country-ru-ipv6",
       "behavior": "ipcidr",
+      "ip_version": 6,
       "source": "rules/countries/ru/ipv6.yaml",
       "build_mrs": true
     },
@@ -35,6 +37,42 @@
       "name": "service-openai",
       "behavior": "domain",
       "source": "rules/services/openai.yaml",
+      "build_mrs": true
+    },
+    {
+      "name": "service-discord",
+      "behavior": "domain",
+      "source": "rules/services/discord.yaml",
+      "build_mrs": true
+    },
+    {
+      "name": "service-discord-voice",
+      "behavior": "classical",
+      "source": "rules/services/discord-voice.yaml",
+      "build_mrs": false
+    },
+    {
+      "name": "oisd-small",
+      "behavior": "domain",
+      "source": "rules/privacy/oisd-small.yaml",
+      "build_mrs": true
+    },
+    {
+      "name": "oisd-big",
+      "behavior": "domain",
+      "source": "rules/privacy/oisd-big.yaml",
+      "build_mrs": true
+    },
+    {
+      "name": "oisd-nsfw-small",
+      "behavior": "domain",
+      "source": "rules/privacy/oisd-nsfw-small.yaml",
+      "build_mrs": true
+    },
+    {
+      "name": "oisd-nsfw-big",
+      "behavior": "domain",
+      "source": "rules/privacy/oisd-nsfw-big.yaml",
       "build_mrs": true
     }
   ]

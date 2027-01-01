@@ -1,5 +1,14 @@
 __pycache__/
 *.pyc
 .venv/
+
 release/
 release.previous/
+backup/
+external/
+
+# Downloaded OISD source lists
+/rules/privacy/oisd-small.yaml
+/rules/privacy/oisd-big.yaml
+/rules/privacy/oisd-nsfw-small.yaml
+/rules/privacy/oisd-nsfw-big.yaml
