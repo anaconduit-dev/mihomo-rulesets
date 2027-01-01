@@ -1,7 +1,7 @@
 {
   "country": "ru",
   "source": "IPdeny",
-  "updated_utc": "2027-01-01T10:54:33.577368+00:00",
+  "updated_utc": "2027-01-01T11:22:33.556749+00:00",
   "families": {
     "ipv4": {
       "url": "https://www.ipdeny.com/ipblocks/data/aggregated/ru-aggregated.zone",
