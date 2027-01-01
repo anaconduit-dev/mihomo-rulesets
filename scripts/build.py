@@ -1,3 +1,4 @@
+import html
 from pathlib import Path
 import json
 import shutil
@@ -110,6 +111,50 @@ def main():
             verify_mrs(output)
 
             print(f"[EXTERNAL] {name}.mrs")
+
+        # Generate an index page for the YAML providers.
+        yaml_files = sorted(yaml_dir.glob("*.yaml"))
+
+        yaml_links = "\n".join(
+            f'<li><a href="{html.escape(item.name, quote=True)}">'
+            f'{html.escape(item.stem.replace("-", " ").title())}'
+            f'</a></li>'
+            for item in yaml_files
+        )
+
+        yaml_index = f"""<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mihomo YAML Rulesets</title>
+  <style>
+    body {{
+      max-width: 760px;
+      margin: 40px auto;
+      padding: 0 20px;
+      font: 16px/1.6 system-ui, sans-serif;
+      color: #222;
+    }}
+    li {{ margin: 8px 0; }}
+    a {{ color: #0969da; }}
+  </style>
+</head>
+<body>
+  <h1>Mihomo YAML Rulesets</h1>
+  <p>YAML rulesets generated for Mihomo.</p>
+  <ul>
+    {yaml_links}
+  </ul>
+  <p><a href="../">Back to project home</a></p>
+</body>
+</html>
+"""
+
+        (yaml_dir / "index.html").write_text(
+            yaml_index,
+            encoding="utf-8",
+        )
 
         # Prepare a complete release before replacing the current one.
         staged = tmp / "release"
