@@ -1,14 +1,12 @@
-name: Build Mihomo Rulesets
-
+name: Build rulesets
 on:
   push:
     branches: [main]
     paths:
-      - "rules/**"
-      - "scripts/**"
-      - ".github/workflows/build.yml"
-  schedule:
-    - cron: "0 3 * * *"
+      - 'rules/**'
+      - 'manifest.json'
+      - 'scripts/**'
+      - '.github/workflows/**'
   workflow_dispatch:
 
 permissions:
@@ -18,27 +16,26 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Go
-        uses: actions/setup-go@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
-          go-version: stable
-
-      - name: Install Mihomo CLI
-        run: |
-          go install github.com/metacubex/mihomo@latest
-          echo "$HOME/go/bin" >> "$GITHUB_PATH"
-
-      - name: Verify Mihomo
-        run: mihomo -v
-
-      - name: Build YAML and MRS
+          python-version: '3.12'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+      - name: Install Mihomo
+        run: go install github.com/metacubex/mihomo@latest
+      - name: Add Go bin to PATH
+        run: echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+      - name: Validate
+        run: python scripts/validate.py
+      - name: Build
         run: python scripts/build.py
-
-      - name: Commit generated files
-        uses: stefanzweifel/git-auto-commit-action@v5
+      - name: Publish to GitHub Pages branch
+        uses: peaceiris/actions-gh-pages@v4
         with:
-          commit_message: "chore: update generated rule sets [skip ci]"
-          file_pattern: "release/**"
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./release
+          publish_branch: gh-pages

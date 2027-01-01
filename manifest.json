@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "providers": [
+    {
+      "name": "country-ru-domain",
+      "behavior": "domain",
+      "source": "rules/countries/ru/domains.yaml",
+      "build_mrs": true
+    },
+    {
+      "name": "country-ru-ipv4",
+      "behavior": "ipcidr",
+      "source": "rules/countries/ru/ipv4.yaml",
+      "build_mrs": true
+    },
+    {
+      "name": "country-ru-ipv6",
+      "behavior": "ipcidr",
+      "source": "rules/countries/ru/ipv6.yaml",
+      "build_mrs": true
+    },
+    {
+      "name": "service-youtube",
+      "behavior": "domain",
+      "source": "rules/services/youtube.yaml",
+      "build_mrs": true
+    },
+    {
+      "name": "service-telegram",
+      "behavior": "domain",
+      "source": "rules/services/telegram.yaml",
+      "build_mrs": true
+    },
+    {
+      "name": "service-openai",
+      "behavior": "domain",
+      "source": "rules/services/openai.yaml",
+      "build_mrs": true
+    }
+  ]
+}

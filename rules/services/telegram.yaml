@@ -1,6 +1,6 @@
 payload:
-  - "+.telegram.org"
-  - "+.t.me"
-  - "+.telegram.me"
-  - "+.telegra.ph"
-  - "+.telegram.dog"
+  - '+.telegram.org'
+  - '+.t.me'
+  - '+.telegra.ph'
+  - '+.telegram.me'
+  - '+.telesco.pe'

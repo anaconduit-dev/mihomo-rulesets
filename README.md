@@ -1,71 +1,104 @@
 # Mihomo Rulesets
 
-Стартовый шаблон библиотеки правил Mihomo: YAML-исходники → автоматическая сборка MRS → публикация в GitHub.
+Наборы правил для Mihomo: страны, сервисы и privacy. Исходные данные хранятся в YAML, релизы публикуются в YAML и MRS.
+
+## Первая версия
+
+- `country-ru-domain`, `country-ru-ipv4`, `country-ru-ipv6` → `DIRECT`
+- `service-youtube`, `service-telegram`, `service-openai` → `PROXY`
+- Остальное → `DIRECT`
+
+Порядок правил важен: российские правила идут перед сервисными, поэтому имеют приоритет.
 
 ## Структура
 
-- `rules/services/` — домены отдельных сервисов.
-- `rules/countries/` — домены стран; IP-наборы именуйте `*-ip.yaml`.
-- `rules/privacy/` — реклама, трекеры и телеметрия.
-- `rules/custom/` — пользовательские доменные наборы.
-- `release/yaml/` и `release/mrs/` — генерируются автоматически.
-- `scripts/build.py` — сборщик.
-- `.github/workflows/build.yml` — GitHub Actions.
-
-## Важно о форматах
-
-MRS поддерживает только `domain` и `ipcidr`. Смешанные правила `classical` оставляйте в YAML/TEXT и не передавайте текущему сборщику. Доменные YAML-файлы используют `payload` со значениями вида `+.example.com`. IP-файлы `*-ip.yaml` должны содержать только CIDR-сети.
-
-Примеры в `rules/` — демонстрационные и не являются полными списками доменов сервисов или стран. Проверяйте каждое добавление.
-
-## Публикация
-
-1. Создайте публичный GitHub-репозиторий.
-2. Загрузите содержимое этого проекта в ветку `main`.
-3. Убедитесь, что в Settings → Actions → General разрешены Actions и workflow имеет право записывать содержимое репозитория (workflow задаёт `contents: write`).
-4. Откройте Actions → Build Mihomo Rulesets → Run workflow.
-5. После успешной сборки проверьте `release/`.
-
-Workflow запускается при изменении `rules/`, `scripts/`, самого workflow, вручную и ежедневно по расписанию.
-
-## Raw URL
-
-После первой успешной сборки:
-
-`https://raw.githubusercontent.com/USERNAME/REPOSITORY/main/release/mrs/services/youtube.mrs`
-
-Замените `USERNAME` и `REPOSITORY` на свои значения.
-
-## Подключение в Mihomo
-
-```yaml
-rule-providers:
-  youtube:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://raw.githubusercontent.com/USERNAME/REPOSITORY/main/release/mrs/services/youtube.mrs
-    path: ./ruleset/youtube.mrs
-    interval: 86400
-
-rules:
-  - RULE-SET,youtube,PROXY
-  - MATCH,DIRECT
-```
-
-`PROXY` должен совпадать с именем вашей существующей proxy-группы. Размещайте `RULE-SET` до общих правил, которые могут совпасть раньше.
+- `rules/` — исходные YAML payloads
+- `manifest.json` — имена providers, типы, пути и форматы
+- `scripts/download_countries.py` — загрузка IPdeny IPv4/IPv6
+- `scripts/validate.py` — проверка исходников и CIDR
+- `scripts/build.py` — сборка release YAML и MRS
+- `release/` — сгенерированные файлы (создаются сборкой)
+- `.github/workflows/` — автоматическая сборка и обновление
 
 ## Локальная сборка
 
-Нужны Python 3 и актуальный Mihomo CLI в `PATH`:
+Требования: Python 3.11+, установленный бинарник `mihomo` в PATH.
 
 ```bash
-mihomo -v
+python -m pip install -r requirements.txt
+python scripts/download_countries.py --country ru
+python scripts/validate.py
 python scripts/build.py
 ```
 
-Для IP-наборов используйте имя с суффиксом `-ip.yaml`, например `rules/countries/example-ip.yaml`, и только реальные проверенные CIDR-диапазоны. Не используйте тестовые диапазоны RFC 5737 как географические IP-данные.
+Если `mihomo` не установлен, можно проверить YAML и CIDR, но сборка MRS завершится понятной ошибкой. Для сборки MRS нужен бинарник Mihomo с поддержкой `convert-ruleset`.
 
-## Проверка
+## Использование в конфиге Mihomo
 
-Проверьте конфигурацию Mihomo штатной командой `mihomo -t -f config.yaml` (если ваша сборка поддерживает этот режим), затем изучите логи загрузки providers. Сначала тестируйте на копии конфига.
+```yaml
+rule-providers:
+  country-ru-domain:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://YOUR-USER.github.io/mihomo-rulesets/mrs/country-ru-domain.mrs
+    path: ./ruleset/country-ru-domain.mrs
+    interval: 86400
+
+  country-ru-ipv4:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: https://YOUR-USER.github.io/mihomo-rulesets/mrs/country-ru-ipv4.mrs
+    path: ./ruleset/country-ru-ipv4.mrs
+    interval: 86400
+
+  country-ru-ipv6:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: https://YOUR-USER.github.io/mihomo-rulesets/mrs/country-ru-ipv6.mrs
+    path: ./ruleset/country-ru-ipv6.mrs
+    interval: 86400
+
+  service-youtube:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://YOUR-USER.github.io/mihomo-rulesets/mrs/service-youtube.mrs
+    path: ./ruleset/service-youtube.mrs
+    interval: 86400
+
+  service-telegram:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://YOUR-USER.github.io/mihomo-rulesets/mrs/service-telegram.mrs
+    path: ./ruleset/service-telegram.mrs
+    interval: 86400
+
+  service-openai:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://YOUR-USER.github.io/mihomo-rulesets/mrs/service-openai.mrs
+    path: ./ruleset/service-openai.mrs
+    interval: 86400
+
+rules:
+  - RULE-SET,country-ru-domain,DIRECT
+  - RULE-SET,country-ru-ipv4,DIRECT,no-resolve
+  - RULE-SET,country-ru-ipv6,DIRECT,no-resolve
+  - RULE-SET,service-youtube,PROXY
+  - RULE-SET,service-telegram,PROXY
+  - RULE-SET,service-openai,PROXY
+  - MATCH,DIRECT
+```
+
+## Источник IP
+
+Российские IPv4/IPv6 CIDR загружаются из агрегированных zone-файлов IPdeny. Географическая классификация отражает страну регистрации/выделения адресного блока, а не гарантированное физическое местоположение сервера. См. условия IPdeny перед публичным распространением.
+
+## Важно
+
+Списки сервисов — стартовые и не претендуют на полноту. Некоторые сервисы используют общую инфраструктуру/CDN. Проверяйте маршрутизацию после обновлений. `MRS` поддерживает domain и ipcidr; для classical rules MRS не используется.
